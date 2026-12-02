@@ -23,3 +23,12 @@
 
 ## Gemini integration
 Deploy on Vercel as an Other/static project with Node serverless functions. Set GEMINI_API_KEY in project environment variables (never commit it). Optional GEMINI_MODEL defaults to gemini-3.8-flash. Requests send only the current audio/text, local date, and category names/IDs to Google; expense history remains local. This endpoint should be protected by deployment access controls or authentication and quotas before public use; no persistent rate limiter is included. Test actual microphone on HTTPS/iOS.
+
+## V3
+- تسجيل Gemini يعرض النص والعمليات للمراجعة قبل الحفظ. فحص الاتصال من الإعدادات.
+- الدينار العراقي فقط، تاريخ الإدخال والعرض DD/MM/YYYY، التكرار الشهري يبدأ في تاريخ الاستحقاق ويعوض المواعيد عند فتح التطبيق.
+- نسخ تلقائية في IndexedDB وlocalStorage وOPFS (سبعة ملفات يومية دورية). لا تعتبر النسخ الداخلية حماية من مسح بيانات الموقع. لا يُرفع أي سجل إلى GitHub العام.
+- المحاسب يرسل ملخص الحساب فقط عند السؤال، وليس عند تسجيل المصروف.
+
+### Optional automatic encrypted external backup
+Create a separate **private** GitHub repo and initialize its default branch. Set Vercel env BACKUP_GITHUB_REPO (owner/repo), BACKUP_GITHUB_TOKEN (fine-grained token, contents read/write for that private repository only), BACKUP_ACCESS_SECRET (random 24+ chars). Redeploy. Enter the same secret once in Settings > automatic external backup. It encrypts on device with AES-GCM/PBKDF2 before upload, and restores using the same secret. Keep secret outside the phone; do not place it in public repository. Local snapshot remains default. Server will reject public repositories.
